@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Islamic Portal | ESV</title>
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --deep-bg: #0A0F0D;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text-gold: #F3E5AB;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background-color: var(--deep-bg);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Prevent vertical scroll, allow horizontal snap */
+        }
+
+        /* The Slide Container */
+        .app-container {
+            display: flex;
+            width: 400vw; /* 4 slides: Home, Timer, Quran, Hadith */
+            height: 100vh;
+            scroll-snap-type: x mandatory;
+            overflow-x: scroll;
+            scrollbar-width: none;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            background: radial-gradient(circle at top, #1a2a23 0%, #0A0F0D 100%);
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            width: 80%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 { color: var(--primary-gold); font-size: 2.5rem; margin-bottom: 10px; }
+        .timer-text { font-size: 3.5rem; font-weight: bold; margin: 20px 0; }
+        
+        .footer-credit {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 1px;
+        }
+
+        /* Simple Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            bottom: 60px;
+            display: flex;
+            gap: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .dot { width: 8px; height: 8px; background: rgba(255,255,255,0.3); border-radius: 50%; }
+        .dot.active { background: var(--primary-gold); width: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <section class="slide">
+            <h1>বিসমিল্লাহ্</h1>
+            <p>Welcome to Premium Islamic Hub</p>
+            <div class="glass-card">
+                <p>Swipe left to see timings</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2 style="color: var(--primary-gold);">আজকের সময়সূচী</h2>
+            <div class="glass-card">
+                <p>ইফতারের বাকি</p>
+                <div class="timer-text">05:42:10</div>
+                <hr style="border: 0.5px solid rgba(212, 175, 55, 0.3);">
+                <p style="margin-top: 15px;">সেহরি শেষ: <b>04:35 AM</b></p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h1>আল-কুরআন</h1>
+            <div class="glass-card" style="max-height: 60vh; overflow-y: auto;">
+                <div style="padding: 15px; border-bottom: 1px solid var(--glass);">০১. সূরা ফাতিহা (Audio 🔊)</div>
+                <div style="padding: 15px; border-bottom: 1px solid var(--glass);">০২. সূরা আল-বাকারাহ (Audio 🔊)</div>
+                <div style="padding: 15px;">০৩. সূরা আল-ইমরান (Audio 🔊)</div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h1>হাদিস</h1>
+            <div class="glass-card">
+                <p>"নিশ্চয়ই প্রতিটি কাজ নিয়তের ওপর নির্ভরশীল।"</p>
+                <small>- সহীহ বুখারী</small>
+            </div>
+        </section>
+    </div>
+
+    <div class="nav-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <div class="footer-credit">
+        &copy; 2026 ESV Management | All Rights Reserved
+    </div>
+
+</body>
+</html>
